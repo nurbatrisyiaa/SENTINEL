@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>SENTINEL | Activity History</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>SENTINEL</h1>
+        <p>IoT Security Management System</p>
+
+        <a href="/" class="nav-button">
+            Back to Dashboard
+        </a>
+    </header>
+
+    <main>
+
+        <h2 class="amber-text">Activity History</h2>
+
+        <section class="activity">
+
+            <form method="GET" class="filter-form">
+
+                <select name="filter">
+
+                    {% for value, label in [
+                        ('all', 'All Activities'),
+                        ('alert', 'Security Alerts'),
+                        ('door', 'Door Open'),
+                        ('motion', 'Motion Detected'),
+                        ('armed', 'System Armed'),
+                        ('disarmed', 'System Disarmed')
+                    ] %}
+
+                        <option value="{{ value }}"
+                            {% if selected == value %}
+                                selected
+                            {% endif %}>
+                            {{ label }}
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+                <button type="submit">Apply Filter</button>
+
+            </form>
+
+            <p>{{ total }} matching records</p>
+            <a href="{{ url_for('export_history', filter=selected) }}"
+   class="nav-button">
+    Export CSV
+</a>
+
+            <div class="table-wrapper">
+
+                <table class="history-table">
+
+                    <thead>
+                        <tr>
+                            <th>Timestamp (UTC)</th>
+                            <th>Door</th>
+                            <th>Motion</th>
+                            <th>Mode</th>
+                            <th>Alarm</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for event in events %}
+
+                        <tr>
+                            <td>{{ event.timestamp }}</td>
+
+                            <td>
+                                {{ 'Open' if event.door_open
+                                   else 'Closed' }}
+                            </td>
+
+                            <td>
+                                {{ 'Detected' if event.motion
+                                   else 'Clear' }}
+                            </td>
+
+                            <td>
+                                {{ 'Armed' if event.armed
+                                   else 'Disarmed' }}
+                            </td>
+
+                            <td class="{{ 'danger-text'
+                                if event.alarm
+                                else 'success-text' }}">
+
+                                {{ 'ACTIVE' if event.alarm
+                                   else 'OFF' }}
+
+                            </td>
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="5">
+                                No matching records.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="pagination">
+
+                {% if page > 1 %}
+                    <a href="{{ url_for('history',
+                              filter=selected,
+                              page=page-1) }}">
+                        Previous
+                    </a>
+                {% endif %}
+
+                <span>Page {{ page }} of {{ total_pages }}</span>
+
+                {% if page < total_pages %}
+                    <a href="{{ url_for('history',
+                              filter=selected,
+                              page=page+1) }}">
+                        Next
+                    </a>
+                {% endif %}
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
+

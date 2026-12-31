@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>SENTINEL | Security Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<a href="/history" class="nav-button">
+    Activity History
+</a>
+    <header>
+        <h1>SENTINEL</h1>
+        <p>IoT Security Management System</p>
+        <form action="/logout" method="POST">
+    <input type="hidden" name="csrf"
+           value="{{ session['csrf'] }}">
+
+    <button class="logout-button" type="submit">
+        LOGOUT
+    </button>
+</form>
+    </header>
+
+    <main>
+        <section class="status">
+            <span class="label">SYSTEM STATUS</span>
+            <h2 id="system-status">AWAITING CONNECTION</h2>
+            <p id="connection">Waiting for sensor data.</p>
+        </section>
+
+        <div class="grid">
+            <div class="card">
+                <p>Door Sensor</p>
+                <h2 id="door">--</h2>
+            </div>
+
+            <div class="card">
+                <p>Motion Sensor</p>
+                <h2 id="motion">--</h2>
+            </div>
+
+            <div class="card">
+                <p>Security Mode</p>
+                <h2 id="armed">--</h2>
+            </div>
+
+            <div class="card">
+                <p>Alarm System</p>
+                <h2 id="alarm">--</h2>
+            </div>
+        </div>
+
+<section class="activity remote-control">
+
+    <h3>Remote Security Control</h3>
+
+    <input type="hidden"
+           id="csrf-token"
+           value="{{ session['csrf'] }}">
+
+    <div class="control-buttons">
+
+        <button id="arm-button"
+                class="arm-button"
+                disabled>
+            ARM SYSTEM
+        </button>
+
+        <button id="disarm-button"
+                class="disarm-button"
+                disabled>
+            DISARM SYSTEM
+        </button>
+
+    </div>
+
+    <p id="control-message" aria-live="polite">
+        Waiting for device connection.
+    </p>
+
+</section>
+
+        <section class="activity">
+            <h3>Activity Log</h3>
+            <div id="event-log">No events recorded.</div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

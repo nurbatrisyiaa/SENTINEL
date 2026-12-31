@@ -1,0 +1,36 @@
+.venv/
+__pycache__/
+admin.json
+sentinel.key
+sentinel.db
+sentinel.db-*
+telemetry.key
+mqtt_config.json
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Authentication & credentials
+admin.json
+mqtt_config.json
+*.key
+*.pem
+.env
+.env.*
+
+# Database
+*.db
+*.db-*
+
+# Logs
+*.log
+
+# IDE
+.vscode/
+
+# Backup
+*.bak
+*_BACKUP/

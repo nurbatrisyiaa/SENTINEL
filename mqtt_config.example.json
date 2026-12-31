@@ -1,0 +1,5 @@
+{
+    "host": "YOUR_EMQX_BROKER_HOST",
+    "username": "sentinel_bridge",
+    "password": "YOUR_MQTT_PASSWORD"
+}
